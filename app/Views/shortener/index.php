@@ -56,7 +56,7 @@
                                     id="original_url"
                                     name="original_url"
                                     class="form-control border-start-0"
-                                    placeholder="https://exemplo.com/link-longo..."
+                                    placeholder="Cole a URL aqui"
                                     aria-label="URL para encurtar"
                                     required
                                 >
