@@ -1,0 +1,93 @@
+/* Link Shortener Styles */
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.shortener-card {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border: none;
+    border-radius: 1.25rem;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+}
+
+.brand-title {
+    font-weight: 700;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.form-control:focus {
+    border-color: #667eea;
+    box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+}
+
+.btn-shorten {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: none;
+    color: #fff;
+    font-weight: 600;
+    padding: 0.75rem;
+    border-radius: 0.75rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn-shorten:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+    color: #fff;
+}
+
+.result-box {
+    background: #f0f4ff;
+    border: 1px solid #d4deff;
+    border-radius: 0.75rem;
+    padding: 1rem 1.25rem;
+}
+
+.result-box a {
+    color: #667eea;
+    font-weight: 600;
+    text-decoration: none;
+    word-break: break-all;
+}
+
+.result-box a:hover {
+    text-decoration: underline;
+}
+
+.btn-copy {
+    border-color: #667eea;
+    color: #667eea;
+    font-weight: 500;
+    border-radius: 0.5rem;
+    transition: all 0.2s;
+}
+
+.btn-copy:hover {
+    background: #667eea;
+    color: #fff;
+}
+
+.alert-error {
+    background: #fff0f0;
+    border: 1px solid #ffd4d4;
+    color: #c0392b;
+    border-radius: 0.75rem;
+}
+
+.subtitle {
+    color: #6c757d;
+    font-size: 0.95rem;
+}
+
+.display-url {
+    font-family: 'Courier New', monospace;
+    font-size: 0.9rem;
+}
