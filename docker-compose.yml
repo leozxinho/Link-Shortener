@@ -1,0 +1,27 @@
+# Versão do formato do Docker Compose
+version: '3.8'
+
+services:
+    # Serviço da aplicação PHP (backend)
+    app:
+        # Constrói a imagem a partir do Dockerfile customizado
+        build:
+            context: .                        # Contexto de build: raiz do projeto
+            dockerfile: docker/php/Dockerfile # Caminho do Dockerfile
+        container_name: ci4_app              # Nome fixo do container
+        restart: unless-stopped              # Reinicia automaticamente (exceto se parado manualmente)
+        volumes:
+            - ./:/var/www/html               # Monta o código-fonte no container (hot-reload em dev)
+
+    # Servidor web Nginx (proxy reverso para o PHP-FPM)
+    webserver:
+        image: nginx:alpine                  # Imagem leve do Nginx baseada em Alpine Linux
+        container_name: ci4_webserver        # Nome fixo do container
+        restart: unless-stopped
+        ports:
+            - "8088:80"                      # Mapeia porta 8088 do host para porta 80 do container
+        volumes:
+            - ./:/var/www/html               # Código-fonte acessível pelo Nginx para servir arquivos estáticos
+            - ./docker/nginx/conf.d:/etc/nginx/conf.d  # Configuração customizada do Nginx
+        depends_on:
+            - app                            # Garante que o container 'app' inicia antes do webserver
